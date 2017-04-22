@@ -1,8 +1,11 @@
 # this is a D R A F T !!!
 - instruction shown here still have to be generalized
-- also it's still grossly incomplete
+- also it's still grossly incomplete and not well structured yet
 ## #1) get a raspbian image 
-- and save it on your host
+_save it on your host and unpack it_
+
+1. `wget https://downloads.raspberrypi.org/raspbian_lite_latest` .
+2. `unzip 2017-04-10-raspbian-jessie-lite.zip`
 
 ## #2) tweak the image file to be working in a virtual environment (qemu/kvm)
 
