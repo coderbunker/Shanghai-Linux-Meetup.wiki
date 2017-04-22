@@ -1,6 +1,6 @@
 # this is a D R A F T !!!
 - instruction shown here still have to be generalized
-- also it's still grossly incomplete and not well structured yet
+- also it's grossly incomplete and not well structured yet
 ## #1) get a raspbian image 
 _save it on your host and unpack it_
 
