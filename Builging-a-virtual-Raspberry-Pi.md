@@ -1,18 +1,27 @@
 # this is a D R A F T !!!
 - instruction shown here still have to be generalized
 - also it's still grossly incomplete
-## 1. get a raspbian image 
+## 1.) get a raspbian image 
 - and save it on your host
 
-## 2. tweak the image file to be working in a virtual environment (qemu/kvm)
+## #2) tweak the image file to be working in a virtual environment (qemu/kvm)
 
 - `$ sudo mount ~/qemu_vms/2017-03-02-raspbian-jessie-lite.img -o loop,offset=70254592 /mnt`  
 - `$ sudo nano ld.so.preload` (and comment out the line in there)  
 - `$ cd /  `
 - `$ sudo umount /mnt`  
+
+## #3) get a custom kernel for the virtual rpi we will be running
+Raspbian kernel for qemu and howto: https://github.com/dhruvvyas90/qemu-rpi-kernel
+
+we will be using the newest one (kernel-qemu-4.4.34-jessie)  
+  
+`wget https://github.com/dhruvvyas90/qemu-rpi-kernel/raw/master/kernel-qemu-4.4.34-jessie`
+
+## #4) run the virtual machine (using the kernel from #3)
 - `$ qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -append "root=/dev/sda2 panic=1 $ rootfstype=ext4 rw" -drive "file=qemu_vms/2017-03-02-raspbian-jessie-lite.img,index=0,media=disk,format=raw" -nographic -vnc :0`  
   
-## 3 access your virtual Raspberry Pi 
+## #5) Access your virtual Raspberry Pi 
 
 - from other terminal  
 - `$ ssh coderbunker@inbunker.com -L 9999:localhost:9999`  
