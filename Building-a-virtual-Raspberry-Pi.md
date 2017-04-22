@@ -1,7 +1,7 @@
 # this is a D R A F T !!!
 - instruction shown here still have to be generalized
 - also it's still grossly incomplete
-## 1.) get a raspbian image 
+## #1) get a raspbian image 
 - and save it on your host
 
 ## #2) tweak the image file to be working in a virtual environment (qemu/kvm)
@@ -16,7 +16,7 @@ Raspbian kernel for qemu and howto: https://github.com/dhruvvyas90/qemu-rpi-kern
 
 we will be using the newest one (kernel-qemu-4.4.34-jessie)  
   
-`wget https://github.com/dhruvvyas90/qemu-rpi-kernel/raw/master/kernel-qemu-4.4.34-jessie`
+`wget https://raw.githubusercontent.com/dhruvvyas90/qemu-rpi-kernel/master/kernel-qemu-4.4.34-jessie`
 
 ## #4) run the virtual machine (using the kernel from #3)
 - `$ qemu-system-arm -kernel kernel-qemu -cpu arm1176 -m 256 -M versatilepb -append "root=/dev/sda2 panic=1 $ rootfstype=ext4 rw" -drive "file=qemu_vms/2017-03-02-raspbian-jessie-lite.img,index=0,media=disk,format=raw" -nographic -vnc :0`  
